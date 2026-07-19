@@ -1,5 +1,10 @@
 # Customer Churn Prediction — Streamlit App
 
+[![Live Demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://customer-churn-prediction-jahanvi.streamlit.app/)
+
+**🔗 Live demo:** https://customer-churn-prediction-jahanvi.streamlit.app/
+**💻 GitHub:** https://github.com/jahanvikalia/customer-churn-prediction
+
 XGBoost classifier + Streamlit dashboard on the IBM Telco Customer Churn dataset
 (7,043 customers, 21 features).
 
@@ -14,8 +19,7 @@ churn_project/
 ├── churn_model.pkl                # trained model (generated)
 ├── encoders.pkl                   # LabelEncoders per categorical column (generated)
 ├── feature_columns.pkl            # exact column order the model expects (generated)
-├── metrics.json                   # accuracy/precision/recall/f1/roc-auc (generated)
-└── feature_importance.csv         # feature importance ranking (generated)
+└── metrics.json                   # accuracy/precision/recall/f1/roc-auc (generated)
 ```
 
 ## Run locally
@@ -49,14 +53,17 @@ streamlit run app.py
 
 Top churn drivers: **Contract type**, **Online Security**, **Tech Support**.
 
-## Deploying to Hugging Face Spaces
-1. Create a new Space → SDK: **Streamlit**.
-2. Push `app.py`, `requirements.txt`, `data/`, and the 5 generated `.pkl`/`.json`/`.csv`
-   artifacts to the Space repo (git or the web UI).
-3. Space auto-builds and serves the app — no extra config needed.
+## Deploying to Streamlit Community Cloud
+1. Push the repo to GitHub (already done — see link above).
+2. Go to [share.streamlit.io](https://share.streamlit.io) → **Create app** → deploy from GitHub.
+3. Set **Main file path** to `app.py` and deploy — no extra config needed.
+
+Note: feature importance is computed live from the trained model at runtime
+(via `model.feature_importances_`), so no separate `feature_importance.csv`
+needs to be committed to the repo.
 
 ## CV bullet
 "Built and deployed a customer churn prediction system using XGBoost on 7,000+
 telecom customers; identified contract type and tenure as top churn drivers;
 built an interactive Streamlit app with live risk scoring and a business revenue
-impact calculator — deployed on Hugging Face Spaces."
+impact calculator — deployed on Streamlit Community Cloud."
