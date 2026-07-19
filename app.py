@@ -249,7 +249,11 @@ def load_artifacts():
     feature_columns = joblib.load("feature_columns.pkl")
     with open("metrics.json") as f:
         metrics = json.load(f)
-    importance = pd.read_csv("feature_importance.csv", index_col=0)
+    # Feature importance is derived live from the model itself, so we don't
+    # need to ship a separate feature_importance.csv file in the repo.
+    importance = pd.Series(
+        model.feature_importances_, index=feature_columns, name="importance"
+    ).sort_values(ascending=False).to_frame()
     return model, encoders, feature_columns, metrics, importance
 
 df = load_data()
