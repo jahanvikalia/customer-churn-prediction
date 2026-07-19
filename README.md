@@ -3,7 +3,6 @@
 [![Live Demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://customer-churn-prediction-jahanvi.streamlit.app/)
 
 **🔗 Live demo:** https://customer-churn-prediction-jahanvi.streamlit.app/
-**💻 GitHub:** https://github.com/jahanvikalia/customer-churn-prediction
 
 XGBoost classifier + Streamlit dashboard on the IBM Telco Customer Churn dataset
 (7,043 customers, 21 features).
